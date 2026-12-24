@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle linen desk texture for the card atelier canvas */
+.atelier-desk {
+  background-color: #EFEAE4;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(circle at 82% 85%, rgba(214, 200, 186, 0.42), transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 74, 60, 0.018) 0px,
+      rgba(90, 74, 60, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 74, 60, 0.016) 0px,
+      rgba(90, 74, 60, 0.016) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Cotton rag paper surface grain */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(31, 29, 27, 0.03) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(120, 96, 78, 0.024) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Realistic center fold shadow for open 2-page greeting card */
+.card-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(31, 29, 27, 0.035) 42%,
+    rgba(31, 29, 27, 0.095) 50%,
+    rgba(31, 29, 27, 0.035) 58%,
+    transparent 100%
+  );
+}
+
+/* Envelope flap perspective helper */
+.envelope-scene {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(-178deg);
+}
+
+.envelope-card-slip {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes sealPop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.12) rotate(-6deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.75) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.animate-seal-break {
+  animation: sealPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardRevealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-reveal {
+  animation: cardRevealIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap,
+  .envelope-card-slip,
+  .animate-float-slow,
+  .animate-seal-break,
+  .animate-card-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+}

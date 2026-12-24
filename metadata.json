@@ -1,0 +1,6 @@
+{
+  "name": "Keepsake",
+  "description": "Write, decorate, and share a personalized birthday card with a sealable envelope link.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
